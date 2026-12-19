@@ -22,7 +22,6 @@ export function App() {
     <main className="app-card">
       <header className="app-header">
         <h1>Counter App</h1>
-        <p>React.js state, custom hooks & reusable components</p>
       </header>
 
       <CounterDisplay count={count} />

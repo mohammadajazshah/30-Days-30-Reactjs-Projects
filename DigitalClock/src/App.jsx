@@ -1,36 +1,38 @@
-import React, { useEffect, useState } from "react";
+import { useState } from 'react';
+import { useClock } from './hooks/useClock';
+import ClockDisplay from './components/ClockDisplay';
+import DateDisplay from './components/DateDisplay';
+import Controls from './components/Controls';
+import './App.css';
 
-function DigitalClock() {
-    const [time, setTime] = useState(new Date());
-    
-    useEffect(() => {
-    // Runs every second
-    const intervalId = setInterval(() => {
-        setTime(new Date());
-    }, 1000);
+export default function App() {
+  const currentTime = useClock();
+  const [is24Hour, setIs24Hour] = useState(false);
+  const [showSeconds, setShowSeconds] = useState(true);
 
-    // Cleanup function
-    return () => clearInterval(intervalId);
-    }, []);
+  return (
+    <main className="app-container">
+      <section className="clock-card" aria-label="Digital Clock">
+        <header className="clock-header">
+          <span className="status-dot" aria-hidden="true" />
+          <h1>Live Local Time</h1>
+        </header>
 
-    const formatTime = (time) => {
-        let hours = time.getHours();
-        const minutes = time.getMinutes();
-        const seconds = time.getSeconds();
-        const ampm = hours >= 12 ? "PM" : "AM";
-        
-        hours = hours % 12 || 12;
-        
-        return `${hours.toString().padStart(2, "0")}:${minutes.toString()
-        .padStart(2, "0")}:${seconds.toString().padStart(2, "0")} ${ampm}`;};
-        
-        return (
-        <div className="clock-container">
-            <h1>Digital Clock</h1>
-            <p className="time">{formatTime(time)}</p>
-        </div>
-        );
+        <ClockDisplay
+          time={currentTime}
+          is24Hour={is24Hour}
+          showSeconds={showSeconds}
+        />
+
+        <DateDisplay time={currentTime} />
+
+        <Controls
+          is24Hour={is24Hour}
+          onToggleFormat={() => setIs24Hour((prev) => !prev)}
+          showSeconds={showSeconds}
+          onToggleSeconds={() => setShowSeconds((prev) => !prev)}
+        />
+      </section>
+    </main>
+  );
 }
-
-export default DigitalClock;
-

@@ -1,38 +1,29 @@
+:root{
+  --bg-gradient: radial-gradient(circle at top, #293953 0%, #1f2e52 60%, #020b31 100%);
+  --card-bg: rgba(30, 41, 59, 0.55);
+  --card-border: rgba(148, 163, 184, 0.16);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent: #b6a400;
+  --accent-glow: rgba(56, 189, 248, 0.25);
+  --btn-bg: rgba(15, 23, 42, 0.65);
+  --btn-hover: rgba(51, 65, 85, 0.75);
+}
+
 *{
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
 }
+
 body{
-  height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #f0f0f0;
-}
-.clock-container{
-  height: 180px;
-  width: 360px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  background-color: #282c34;
-  color: #61dafb;
-}
-h1{
-  margin-bottom: 25px;
-  font-weight: bold;
-  font-size: 36px;
-}
-.time{
-  font-size: 48px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  padding: 10px 20px;
-  border-radius: 5px;
-  color: #fff;
-  background-color: #000;
+  padding: 1rem;
+  -webkit-font-smoothing: antialiased;
 }
